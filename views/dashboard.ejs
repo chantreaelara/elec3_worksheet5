@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/header', { active: 'dashboard' }) %>
+
+    <main class="page">
+        <h1>Welcome, <%= student.name %></h1>
+        <p class="lede">Here is a quick look at the <%= school.system %>.</p>
+
+        <div class="split">
+            <section class="total">
+                <p class="label">Total Students</p>
+                <% if (totalStudents > 0) { %>
+                    <p class="number"><%= totalStudents %></p>
+                <% } else { %>
+                    <p class="number">0</p>
+                    <p class="label">No students registered yet.</p>
+                <% } %>
+            </section>
+
+            <section class="id-card" aria-label="Student summary">
+                <div class="strip"><%= school.name %> Student</div>
+                <div class="body">
+                    <div class="avatar" aria-hidden="true"><%= student.name.charAt(0) %></div>
+                    <div>
+                        <h2><%= student.name %></h2>
+                        <dl>
+                            <div class="row"><dt>Course</dt><dd><%= student.course %></dd></div>
+                            <div class="row"><dt>Year Level</dt><dd><%= student.year %></dd></div>
+                        </dl>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

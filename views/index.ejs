@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= school.name %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/header', { active: 'home' }) %>
+
+    <main class="page">
+        <div class="split">
+            <section>
+                <h1>Welcome to <%= school.name %></h1>
+                <p class="lede">Keep every student's record in one place, from enrollment details to contact numbers.</p>
+                <a class="button" href="/students/view">View students</a>
+
+                <h2 style="margin-top: 36px;">System Information</h2>
+                <dl class="info">
+                    <div class="row"><dt>System</dt><dd><%= school.system %></dd></div>
+                    <div class="row"><dt>Campus</dt><dd><%= school.name %></dd></div>
+                    <div class="row"><dt>Established</dt><dd><%= school.established %></dd></div>
+                </dl>
+            </section>
+
+            <section class="id-card" aria-label="Student Information">
+                <div class="strip"><%= school.name %> Student</div>
+                <div class="body">
+                    <div class="avatar" aria-hidden="true"><%= student.name.charAt(0) %></div>
+                    <div>
+                        <h2>Student Information</h2>
+                        <dl>
+                            <div class="row"><dt>Name</dt><dd><%= student.name %></dd></div>
+                            <div class="row"><dt>Course</dt><dd><%= student.course %></dd></div>
+                            <div class="row"><dt>Year Level</dt><dd><%= student.year %></dd></div>
+                        </dl>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

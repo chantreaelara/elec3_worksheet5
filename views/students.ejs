@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/header', { active: 'students' }) %>
+
+    <main class="page">
+        <div class="heading-row">
+            <h1>Students</h1>
+            <% if (students.length > 0) { %>
+                <span class="count"><%= students.length %> enrolled</span>
+            <% } %>
+        </div>
+
+        <% if (students.length === 0) { %>
+            <div class="empty">
+                <p>No student records found.</p>
+                <p class="hint">Add a student by sending a POST request to /students.</p>
+            </div>
+        <% } else { %>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Year</th>
+                            <th>Section</th>
+                            <th>Contact Number</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% students.forEach(student => { %>
+                            <tr>
+                                <td class="num"><%= student.studentId %></td>
+                                <td><%= student.name %></td>
+                                <td class="muted"><%= student.email %></td>
+                                <td><%= student.course %></td>
+                                <td><span class="pill">Year <%= student.year %></span></td>
+                                <td><%= student.section %></td>
+                                <td class="num"><%= student.contactNumber %></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

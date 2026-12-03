@@ -1,0 +1,323 @@
+
+### 1. HOME
+GET http://localhost:3000/
+
+
+### 2. GET ALL STUDENTS
+GET http://localhost:3000/students
+Authorization: Bearer 12345
+x-user-role: Faculty
+
+### 3. GET SPECIFIC STUDENT
+GET http://localhost:3000/students/3
+
+
+### 4. GET COURSES
+GET http://localhost:3000/courses
+
+
+### 5. GET ABOUT
+GET http://localhost:3000/about
+
+
+### 6. GET CONTACT
+GET http://localhost:3000/contact
+
+
+### 7. POST - ADD NEW STUDENT
+POST http://localhost:3000/students
+Content-Type: application/json
+
+{
+    "name": "Ana Lopez",
+    "email": "ana@example.com",
+    "course": "BSIT",
+    "year": 1
+}
+
+
+### 8. PUT - UPDATE STUDENT
+PUT http://localhost:3000/students/3
+Content-Type: application/json
+
+{
+    "name": "Pedro Reyes Updated",
+    "email": "pedro@example.com",
+    "course": "BSIT",
+    "year": 4
+}
+
+
+### 9. DELETE - DELETE STUDENT
+DELETE http://localhost:3000/students/4
+
+
+### 10. GET ALL STUDENTS AFTER CRUD
+GET http://localhost:3000/students
+Authorization: Bearer 12345
+x-user-role: Faculty
+
+### 11. EJS PAGE - STUDENT LIST
+GET http://localhost:3000/students/view
+
+
+### 12. EJS PAGE - DASHBOARD
+GET http://localhost:3000/dashboard
+
+
+### 13. Test Errors
+GET http://localhost:3000/test-error
+
+#### 14. Database Connection Test
+GET http://localhost:3000/test-db
+
+### ---------- MONGODB TESTS ----------
+@baseUrl = http://localhost:3000
+@studentId =6b11601058b9ce9b672b5b79
+### 1 Create a student
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+    "name": "Rechell Petras",
+    "email": "ret@example.com",
+    "course": "BSIT",
+    "year": 4
+}
+
+### 2 Read all students
+GET {{baseUrl}}/students
+Authorization: Bearer 12345
+x-user-role: Faculty
+
+### 3 Read one student
+GET {{baseUrl}}/students/{{studentId}}
+
+### 4 Update the student
+PUT {{baseUrl}}/students/{{studentId}}
+Content-Type: application/json
+
+{
+    "name": "Rechell GANDA updated",
+    "email": "ret.updated@example.com",
+    "course": "BSIT",
+    "year": 2
+}
+
+
+### 5 Duplicate email
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+    "name": "Another Student",
+    "email": "ret.updated@example.com",
+    "course": "BSIT",
+    "year": 1
+}
+
+### 6 Invalid request body
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+    "name": "",
+    "email": "not-an-email",
+    "course": "",
+    "year": 10
+}
+
+### 7 Invalid ID format
+GET {{baseUrl}}/students/not-a-valid-id
+Authorization: Bearer 12345
+x-user-role: Faculty
+
+### 8 Delete the created record
+DELETE {{baseUrl}}/students/{{studentId}}
+
+### 9 Confirm the record no longer exists
+GET {{baseUrl}}/students/{{studentId}}
+
+### 10 Delete the same ID again
+DELETE {{baseUrl}}/students/{{studentId}}
+
+
+### ---------- FINAL CHALLENGE TESTS ----------
+
+### FC1 Create a student (valid)
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+    "studentId": "2026-00003",
+    "name": "Julian Santos",
+    "email": "jil@example.com",
+    "course": "BSIT",
+    "year": 1,
+    "section": "A",
+    "contactNumber": "09878953212"
+}
+
+### FC2 Read all students
+GET {{baseUrl}}/students
+Authorization: Bearer 12345
+x-user-role: Faculty
+
+### FC3 Read one student
+GET {{baseUrl}}/students/{{studentId}}
+
+### FC4 Update the student
+PUT {{baseUrl}}/students/{{studentId}}
+Content-Type: application/json
+
+{
+    "studentId": "2026-00001",
+    "name": "Juan Dela Cruz Updated",
+    "email": "juan@example.com",
+    "course": "BSIT",
+    "year": 2,
+    "section": "B",
+    "contactNumber": "09987654321"
+}
+
+### V1 Missing studentId
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+    "name": "Test One",
+    "email": "test1@example.com",
+    "course": "BSIT",
+    "year": 1,
+    "section": "A",
+    "contactNumber": "09123456789"
+}
+
+### V2 Duplicate studentId
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+    "studentId": "2026-00001",
+    "name": "Test Two",
+    "email": "test2@example.com",
+    "course": "BSIT",
+    "year": 1,
+    "section": "A",
+    "contactNumber": "09123456789"
+}
+
+### V3 Invalid email
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+    "studentId": "2026-00003",
+    "name": "Test Three",
+    "email": "not-an-email",
+    "course": "BSIT",
+    "year": 1,
+    "section": "A",
+    "contactNumber": "09123456789"
+}
+
+### V4 Invalid year
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+    "studentId": "2026-00004",
+    "name": "Test Four",
+    "email": "test4@example.com",
+    "course": "BSIT",
+    "year": 10,
+    "section": "A",
+    "contactNumber": "09123456789"
+}
+
+### V5 Invalid contact number
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+    "studentId": "2026-00005",
+    "name": "Test Five",
+    "email": "test5@example.com",
+    "course": "BSIT",
+    "year": 1,
+    "section": "A",
+    "contactNumber": "0812345"
+}
+
+### ---------- JWT SECURITY TESTS ----------
+
+### Test 1 Generate a JWT token
+# @name demoToken
+POST {{baseUrl}}/auth/demo-token
+
+###
+@token = {{demoToken.response.body.token}}
+
+### Test 2 No token
+GET {{baseUrl}}/students
+
+### Test 3 Invalid token
+GET {{baseUrl}}/students
+Authorization: Bearer this-is-an-invalid-token
+
+### Test 4 Valid token
+GET {{baseUrl}}/students
+Authorization: Bearer {{token}}
+
+### Test 5a Create a student (valid token)
+POST {{baseUrl}}/students
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "studentId": "2026-00011",
+    "name": "Maria Clara",
+    "email": "maria.test@example.com",
+    "course": "BSBA",
+    "year": 4,
+    "section": "A",
+    "contactNumber": "09123456780"
+}
+
+### Test 5b Read one student (valid token)
+GET {{baseUrl}}/students/{{studentId}}
+Authorization: Bearer {{token}}
+
+### Test 5c Update the student (valid token)
+PUT {{baseUrl}}/students/{{studentId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "studentId": "2026-00010",
+    "name": "Jwt Test Student Updated",
+    "email": "jwt.test@example.com",
+    "course": "BSIT",
+    "year": 2,
+    "section": "B",
+    "contactNumber": "09123456789"
+}
+
+### Test 5d Delete the student (valid token)
+DELETE {{baseUrl}}/students/{{studentId}}
+Authorization: Bearer {{token}}
+
+
+### ---------- ROLE TESTS ----------
+@studentToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwibmFtZSI6IlN0dWRlbnQgVXNlciIsInJvbGUiOiJzdHVkZW50IiwiaWF0IjoxNzk2Mjk5OTc3LCJleHAiOjE3OTYzMDM1Nzd9.wIIPLzgkmu084J2VhtGdq_KBj57RCmSuWMrTOk7Pgrc
+
+### R1 Delete with admin token (expect 200)
+DELETE {{baseUrl}}/students/{{studentId}}
+Authorization: Bearer {{token}}
+
+### R2 Delete with student token (expect 403)
+DELETE {{baseUrl}}/students/{{studentId}}
+Authorization: Bearer {{studentToken}}
+
+### R3 Delete with no token (expect 401)
+DELETE {{baseUrl}}/students/{{studentId}}

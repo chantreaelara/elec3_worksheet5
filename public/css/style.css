@@ -1,0 +1,448 @@
+
+/* =========================================
+   STUDENT MANAGEMENT SYSTEM
+   STRONG BLUE & GREEN THEME
+   ========================================= */
+
+:root {
+    /* Main colors */
+    --ink: #123653;
+    --muted: #60788B;
+    --paper: #F1F6FA;
+    --surface: #FFFFFF;
+    --line: #D5E3EC;
+
+    /* Blue and Green shades */
+    --mint: #D7F0E5;
+    --sky: #D7EAF8;
+    --mint-soft: #E8F6EF;
+    --sky-soft: #E8F2FA;
+
+    /* Accent colors */
+    --accent: #1677B8;
+    --accent-dark: #105681;
+    --accent-line: #80BDA5;
+
+    /* Additional colors */
+    --navy: #123653;
+    --blue: #1677B8;
+    --green: #16845B;
+    --green-dark: #106644;
+
+    --font: Bahnschrift, "Segoe UI", system-ui,
+        -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Global ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font);
+    line-height: 1.55;
+}
+
+a {
+    color: var(--accent);
+}
+
+a:focus-visible,
+.button:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+    background: linear-gradient(100deg, #123653, #1677B8);
+    color: #FFFFFF;
+    border-bottom: 4px solid #16845B;
+}
+
+.site-header .bar {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.site-header nav {
+    display: flex;
+    gap: 6px;
+}
+
+.site-header nav a {
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border-bottom: 3px solid transparent;
+    transition: background 0.2s ease;
+}
+
+.site-header nav a:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.site-header nav a.is-active {
+    font-weight: 700;
+    border-bottom-color: #38C78B;
+}
+
+.site-header a:focus-visible {
+    outline-color: #FFFFFF;
+}
+
+/* ---------- Page ---------- */
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 56px;
+}
+
+.page h1 {
+    margin: 0 0 8px;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+}
+
+.page h2 {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+    color: var(--navy);
+}
+
+.lede {
+    margin: 0 0 24px;
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+    display: inline-block;
+    background: var(--accent);
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.button:hover {
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+}
+
+/* ---------- Split Layout ---------- */
+
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    gap: 40px;
+    align-items: start;
+}
+
+@media (max-width: 800px) {
+    .split {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+/* ---------- Student ID Card ---------- */
+
+.id-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px -16px rgba(18, 54, 83, 0.4);
+}
+
+.id-card .strip {
+    background: linear-gradient(90deg, #D7EAF8, #D7F0E5);
+    color: var(--navy);
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-bottom: 2px solid #80BDA5;
+}
+
+.id-card .body {
+    padding: 20px 18px 22px;
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 16px;
+    align-items: center;
+}
+
+.avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #D7F0E5;
+    color: var(--green-dark);
+    border: 2px solid var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 1.9rem;
+    font-weight: 700;
+}
+
+.id-card h2 {
+    margin: 0 0 6px;
+    font-size: 1.3rem;
+    color: var(--navy);
+}
+
+.id-card dl {
+    margin: 0;
+}
+
+.id-card .row {
+    display: flex;
+    gap: 8px;
+}
+
+.id-card dt {
+    color: var(--muted);
+}
+
+.id-card dt::after {
+    content: ":";
+}
+
+.id-card dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* ---------- Info List ---------- */
+
+.info {
+    margin: 0;
+}
+
+.info .row {
+    display: flex;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.info dt {
+    width: 110px;
+    color: var(--muted);
+    flex: none;
+}
+
+.info dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* ---------- Dashboard Total ---------- */
+
+.total {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--green);
+    border-radius: 10px;
+    padding: 18px 22px;
+    box-shadow: 0 6px 18px -14px rgba(18, 54, 83, 0.3);
+}
+
+.total .label {
+    margin: 0;
+    color: var(--muted);
+}
+
+.total .number {
+    margin: 0;
+    font-size: 3.25rem;
+    line-height: 1.1;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--navy);
+}
+
+
+/* ---------- Students Table ---------- */
+
+.heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.heading-row h1 {
+    margin: 0;
+}
+
+.count {
+    background: #DDF3E8;
+    color: #126B4A;
+    border: 1px solid #A5D6BD;
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    background: #FFFFFF;
+    border: 1px solid #D8E4ED;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(18, 54, 83, 0.07);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+th, td {
+    padding: 15px 18px;
+    text-align: left;
+}
+
+thead th {
+    background: #164568;
+    color: #FFFFFF;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 3px solid #16845B;
+}
+
+tbody tr {
+    background: #FFFFFF;
+    transition: background 0.2s ease;
+}
+
+tbody tr + tr td {
+    border-top: 1px solid #E5EDF3;
+}
+
+tbody tr:hover {
+    background: #F0F8F4;
+}
+
+td.num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #164568;
+}
+
+td.muted {
+    color: #64788A;
+}
+
+.pill {
+    display: inline-block;
+    background: #E8F2FA;
+    color: #164568;
+    border: 1px solid #B7D2E7;
+    border-radius: 999px;
+    padding: 3px 11px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ---------- Empty State ---------- */
+
+.empty {
+    background: var(--surface);
+    border: 1px dashed var(--accent-line);
+    border-radius: 10px;
+    padding: 28px;
+}
+
+.empty p {
+    margin: 0 0 4px;
+}
+
+.empty .hint {
+    color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    border-top: 2px solid var(--line);
+    padding: 20px 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    background: #EAF2F8;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* ---------- Responsive Design ---------- */
+
+@media (max-width: 600px) {
+
+    .site-header .bar {
+        padding: 14px 16px;
+    }
+
+    .site-header nav {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .page {
+        padding: 28px 16px 40px;
+    }
+
+    .page h1 {
+        font-size: 2rem;
+    }
+
+    .id-card .body {
+        grid-template-columns: 60px 1fr;
+    }
+
+    .avatar {
+        width: 60px;
+        height: 60px;
+    }
+
+    .total .number {
+        font-size: 2.75rem;
+    }
+}

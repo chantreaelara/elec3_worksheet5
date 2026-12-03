@@ -1,0 +1,11 @@
+<% const current = typeof active !== 'undefined' ? active : ''; %>
+<header class="site-header">
+    <div class="bar">
+        <a class="brand" href="/"><%= typeof school !== 'undefined' ? school.name : 'Student Management System' %></a>
+        <nav aria-label="Main">
+            <a href="/" class="<%= current === 'home' ? 'is-active' : '' %>">Home</a>
+            <a href="/students/view" class="<%= current === 'students' ? 'is-active' : '' %>">Students</a>
+            <a href="/dashboard" class="<%= current === 'dashboard' ? 'is-active' : '' %>">Dashboard</a>
+        </nav>
+    </div>
+</header>
